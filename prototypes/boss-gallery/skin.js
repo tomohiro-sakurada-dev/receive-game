@@ -23,7 +23,7 @@ varying vec2 vQ;varying vec2 vK;varying vec3 vO;uniform float uT,uAmt,uSize,uDee
       .replace('#include <color_fragment>', `#include <color_fragment>
 { vec3 q=vec3(cos(vQ.x*6.2832)*1.1,sin(vQ.x*6.2832)*1.1,vQ.y*.45); if(vK.x<.5||vK.y<-.5) q=vO*.9; float nr=1.;
 #if FLOOR==1
-q=vO*.16; nr=smoothstep(.09,.01,length(fwidth(q)));
+q=vO*.16; nr=smoothstep(.045,.006,length(fwidth(q))); 
 #endif
 
   float big=fbm(q*1.6); vec2 p=vec2(vQ.x*vK.x,vQ.y/uSize); float fw=length(fwidth(p)); gFade=smoothstep(.85,.2,fw);

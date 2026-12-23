@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ラスボス竜 候補</title>
-<meta name="claude:search" content="ゲームのラスボスになるドラゴン4体と、顔をフードの闇に隠した主人公サルサの姿3種を、動く3Dで見比べるページ。指で回して拡大でき、咆哮や技も出せる。暗い戦場に大きな竜が立つ、アクションゲームのキャラクター選択画面のような見た目。">
+<meta name="claude:search" content="ゲームのラスボスになるドラゴン4体と、顔をフードの闇に隠した主人公サルサの姿3種を、動く3Dで見比べるページ。指で回して拡大でき、咆哮・技・飛翔、斬撃・ジャンプ・ダッシュも出せる。暗い戦場に大きな竜が立つ、アクションゲームのキャラクター選択画面のような見た目。">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Tokumin:wght@800&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap">
 <style>
 :root{color-scheme:dark;--ink:#f3efe9;--dim:#c9c3cc;--on:#f3efe9}
@@ -19,6 +19,8 @@ button[aria-pressed=true]{background:var(--on);color:#120e18;border-color:var(--
 #panel{position:fixed;left:0;right:0;bottom:0;padding:56px 16px 16px;background:linear-gradient(transparent,rgba(6,4,10,.78) 34%,rgba(6,4,10,.93));pointer-events:none}
 #in{max-width:1100px;margin:auto;display:grid;gap:10px}#in button{pointer-events:auto}
 h1{margin:0;font:800 clamp(30px,8.6vw,52px)/1.05 "Kaisei Tokumin","Hiragino Mincho ProN",serif;display:flex;align-items:baseline;gap:.35em}
+#in>div:first-child{transition:opacity .25s}#tabs{transition:opacity .25s}.play #in>div:first-child{opacity:0}.play #tabs{opacity:.3}
+#panel{transition:background .3s}.play #panel{background:linear-gradient(transparent 40%,rgba(6,4,10,.8))}
 #letter{font-size:.62em;opacity:.75}
 p{margin:0;color:var(--dim);max-width:46em;text-wrap:pretty}
 .row{display:flex;gap:6px;flex-wrap:wrap}
@@ -36,7 +38,7 @@ p{margin:0;color:var(--dim);max-width:46em;text-wrap:pretty}
 <section id="panel"><div id="in">
 <div><h1><span id="letter">A</span><span id="name">剣冠の黒竜</span></h1><p id="line"></p></div>
 <div id="pick" role="group" aria-label="候補を選ぶ"></div>
-<div class="row"><button type="button" class="do" id="roar">咆哮</button><button type="button" class="do" id="act">技</button><span class="row" id="views" role="group" aria-label="視点"></span></div>
+<div class="row"><span class="row" id="moves" role="group" aria-label="動き"></span><span class="row" id="views" role="group" aria-label="視点"></span></div>
 </div></section>
 <div id="wait"><p id="msg">竜を組み立てています。はじめだけ数秒かかります。</p></div>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
