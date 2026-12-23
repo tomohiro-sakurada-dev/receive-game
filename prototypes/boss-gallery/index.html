@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ラスボス竜 候補</title>
+<meta name="claude:search" content="ゲームのラスボスになるドラゴン4体と、主人公サルサの描き方3種を、動く3Dで見比べるページ。指で回して拡大でき、咆哮や技も出せる。暗い戦場に大きな竜が立つ、アクションゲームのキャラクター選択画面のような見た目。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Tokumin:wght@800&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#f3efe9;--dim:#c9c3cc;--on:#f3efe9}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#0a0810;color:var(--ink);font:500 15px/1.6 "Zen Kaku Gothic New","Hiragino Sans",sans-serif;overflow:hidden}
+#c{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
+button{font:inherit;color:inherit;background:rgba(10,8,16,.55);border:1px solid rgba(243,239,233,.28);border-radius:4px;min-height:44px;padding:0 14px;cursor:pointer;white-space:nowrap}
+button:hover{border-color:rgba(243,239,233,.7)}button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+button[aria-pressed=true]{background:var(--on);color:#120e18;border-color:var(--on);font-weight:700}
+#tabs{position:fixed;top:14px;left:16px;display:flex;gap:6px;z-index:2}
+#panel{position:fixed;left:0;right:0;bottom:0;padding:56px 16px 16px;background:linear-gradient(transparent,rgba(6,4,10,.78) 34%,rgba(6,4,10,.93));pointer-events:none}
+#in{max-width:1100px;margin:auto;display:grid;gap:10px}#in button{pointer-events:auto}
+h1{margin:0;font:800 clamp(30px,8.6vw,52px)/1.05 "Kaisei Tokumin","Hiragino Mincho ProN",serif;display:flex;align-items:baseline;gap:.35em}
+#letter{font-size:.62em;opacity:.75}
+p{margin:0;color:var(--dim);max-width:46em;text-wrap:pretty}
+.row{display:flex;gap:6px;flex-wrap:wrap}
+#pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));grid-auto-flow:column;gap:6px}
+#pick button{padding:7px 4px;line-height:1.25;font-size:13px;white-space:normal;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:56px}
+#pick b{font:800 17px/1 "Kaisei Tokumin",serif;margin-bottom:3px}
+.do{border-color:rgba(243,239,233,.75);font-weight:700}
+#wait{position:fixed;inset:0;display:grid;place-content:center;text-align:center;padding:24px;background:#0a0810;z-index:3}
+@media(min-width:820px){#in{grid-template-columns:minmax(0,1fr) minmax(0,460px);align-items:end;column-gap:40px}#pick{grid-column:2;grid-row:1/3}.row{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="動く3Dのキャラクター。指やマウスで回せる"></canvas>
+<nav id="tabs"><button type="button" data-m="boss" aria-pressed="true">ラスボス</button><button type="button" data-m="hero" aria-pressed="false">主人公</button></nav>
+<section id="panel"><div id="in">
+<div><h1><span id="letter">A</span><span id="name">剣冠の黒竜</span></h1><p id="line"></p></div>
+<div id="pick" role="group" aria-label="候補を選ぶ"></div>
+<div class="row"><button type="button" class="do" id="roar">咆哮</button><button type="button" class="do" id="act">技</button><span class="row" id="views" role="group" aria-label="視点"></span></div>
+</div></section>
+<div id="wait"><p id="msg">竜を組み立てています。はじめだけ数秒かかります。</p></div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+const fail = () => { document.getElementById('msg').textContent = '3Dを表示できませんでした。通信を確かめて開き直すか、別のブラウザで試してください。'; };
+import('./main.js').catch(e => { console.error(e); fail(); });
+</script>
+</body>
+</html>
