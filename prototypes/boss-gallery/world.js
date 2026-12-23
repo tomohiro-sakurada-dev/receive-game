@@ -7,7 +7,7 @@ export const THEMES = {
   B: { top: 0x0a0506, mid: 0x1d1012, low: 0x6d2a14, fog: 0x24100c, key: 0xffe6cc, ki: 3.8, rim: 0xff6a2c, ri: 4.0, amb: 0x43312c, sun: 0xff8a3c, halo: .1, ground: 0x1b1310, ember: 0xff7a22, up: 1.5, fx: 0xff5a12 },
   C: { top: 0x071420, mid: 0x1b4356, low: 0x5c8894, fog: 0x29505e, key: 0xeaf6ff, ki: 3.0, rim: 0x8feaff, ri: 4.4, amb: 0x47707e, sun: 0xf5f3dc, halo: 0, ground: 0x1c2a2e, ember: 0xbfefff, up: -1.6, fx: 0x6fd6f0 },
   D: { top: 0x050909, mid: 0x12211f, low: 0x59655f, fog: 0x1b2422, key: 0xe4f2e6, ki: 2.5, rim: 0x86e8c8, ri: 3.0, amb: 0x3c4644, sun: 0xd9e8da, halo: .3, ground: 0x141917, ember: 0x4dffc8, up: .55, fx: 0x35ffc0 },
-  H: { top: 0x0d1426, mid: 0x2c3a5c, low: 0xb0705a, fog: 0x34384e, key: 0xfff0dc, ki: 2.3, rim: 0xffb088, ri: 1.9, amb: 0x5d6788, sun: 0xffc79a, halo: 0, ground: 0x2a2a34, ember: 0xffb27a, up: .3, fx: 0xff6040 }
+  H: { top: 0x04070f, mid: 0x111c31, low: 0x3c5674, fog: 0x1a2738, key: 0xfff0dc, ki: 1.9, rim: 0xb9d6ff, ri: 3.6, amb: 0x43536e, sun: 0xdfeaff, halo: 0, ground: 0x1b222c, ember: 0xff7a5a, up: .3, fx: 0xff6040 }
 };
 export class World {
   constructor(renderer, scene) {

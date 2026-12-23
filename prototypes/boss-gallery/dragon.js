@@ -59,7 +59,7 @@ export class Dragon {
       const n = Math.hypot(v.z - 1.75 * L, v.y - .08) / .4; if (ex > .15) v.x *= 1 - (bone ? .38 : .14) * Math.exp(-n * n);
       if (s > 0) v.y += .1 * Math.max(0, 1 - ex * 5) * smooth(-.1, .9, v.z) * smooth(2.8, 2.0, v.z);
     };
-    const skull = loft(st, 56, 36, bone ? .72 : .8, 26, carve), skinM = bone ? this.mPlate : this.mBody;
+    const skull = loft(st, 56, 36, bone ? .72 : .8, 26, carve), skinM = bone ? this.mPlate : heavy ? skin({ ...k.body, deep: .07, amt: 1.3 }) : this.mBody;
     const both = a => [a, mirror(a)], hard = [], soft = [skull], teeth = [], lowT = [];
     soft.push(...both(tube(P([[.34 * w, .5, 1.6 * L], [.62 * w, .66, 1.05], [.86 * w, .74, .45], [1.02 * w, .86, -.35]]), [.05, .17, .2, .05], 18, 8, { cells: 8 })));
     soft.push(...both(tube(P([[.36 * w, -.1, 2.1 * L], [.62 * w, -.06, 1.3], [.84 * w, .0, .5], [1.12 * w, .12, -.55]]), [.05, .15, .22, .05], 18, 8, { cells: 8 })));
@@ -137,9 +137,9 @@ export class Dragon {
   // ---- 脚 ----
   buildLegs() {
     const { k, id } = this, L = this.legs = [], thin = k.bone ? .34 : 1;
-    const leg = (o) => { for (const s of [1, -1]) { const t = new Tube(34, 18, { cells: k.bone ? 10 : id === 'B' ? 24 : 26 }); this.add(t.geo, k.bone ? this.mPlate : this.mBody); const f = new THREE.Group(); this.g.add(f); this.foot(f, o.fs * (id === 'B' ? 1.15 : 1), s); L.push({ ...o, s, tube: t, foot: f }); } };
+    const leg = (o) => { for (const s of [1, -1]) { const t = new Tube(34, 18, { cells: k.bone ? 10 : id === 'B' ? 24 : id === 'A' ? 40 : 26 }); this.add(t.geo, k.bone ? this.mPlate : this.mBody); const f = new THREE.Group(); this.g.add(f); this.foot(f, o.fs * (id === 'B' ? 1.15 : 1), s); L.push({ ...o, s, tube: t, foot: f }); } };
     const R = a => a.map(x => x * thin);
-    if (k.legs === 'biped') leg({ t: .47, hip: [.95, -.1, 0], pts: [[2.3, 3.9, 1.2], [2.35, 1.9, -1.6]], end: [2.6, .55, .3], r: [1.0, 1.25, .62, .42, .4], fs: 1.05 });
+    if (k.legs === 'biped') leg({ t: .47, hip: [.95, -.1, 0], pts: [[1.75, 3.7, 2.0], [1.95, 2.1, -1.7]], end: [2.2, .55, .2], r: [.95, .8, .5, .36, .3], fs: 1.05 });
     if (k.legs === 'quad') {
       const b = id === 'B' ? 1.25 : 1;
       leg({ t: .46, hip: [1.1 * thin ** .4, .1, 0], pts: [[2.7 * b, 3.4, -3.6], [2.7 * b, 1.7, -6.2]], end: [2.9 * b, .5, -4.4], r: R([1.15 * b, 1.3 * b, .7 * b, .5 * b, .5 * b]), fs: 1.0 * b });

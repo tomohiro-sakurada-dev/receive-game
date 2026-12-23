@@ -18,9 +18,9 @@ const BOSS = [
   { id: 'D', name: '骸の竜', line: '死んでなお動く骨の竜。胸の奥で燃える魂が弱点に見える。不気味さはいちばん。', act: '魂の炎を吐く' }
 ];
 const HERO = [
-  { id: '1', name: 'アニメ調', line: '輪郭線と二段の影。サルサの顔と色がいちばん伝わる。速い動きでも見やすく、作る手間も現実的。', act: '斬る' },
-  { id: '2', name: 'リアル寄り', line: '布や金属の質感を出す渋い画。竜と同じ空気になる。作り込みの手間は三つの中でいちばん重い。', act: '斬る' },
-  { id: '3', name: '悪魔憑き', line: '黒い影に赤い光。仕様書の第2形態「悪魔憑きの力」の見た目に。通常は1か2、覚醒でこれ、もできる。', act: '斬る' }
+  { id: '1', name: '疾風', line: '身軽な上着に、長く流れる紅い首巻き。走ると尾を引くので、速さがいちばん伝わる。', act: '斬る' },
+  { id: '2', name: '外套', line: '破れた紺のマントで体を包む。輪郭が大きく、剣士としての重みと渋さが出る。', act: '斬る' },
+  { id: '3', name: '悪魔憑き', line: '黒い布に赤いひびが走る覚醒の姿。通常を1か2にして、第2形態でこれに変えられる。', act: '斬る' }
 ];
 const renderer = new THREE.WebGLRenderer({ canvas: $('#c'), antialias: false, powerPreference: 'high-performance' });
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.12;
@@ -31,7 +31,7 @@ const bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), .5, .6, .85); com
 
 let mode = 'boss', pick = { boss: 0, hero: 0 }, view = 'all', dragon = null, hero = null, shake = 0, act = null, ratio = Math.min(devicePixelRatio || 1, 2), W = 1, H = 1;
 const drop = o => { scene.remove(o.g); o.g.traverse(m => { if (m.geometry) m.geometry.dispose(); }); };
-const extra = new Hero(0); extra.g.scale.setScalar(1.15); // 竜の前に立つサルサ
+const extra = new Hero(0); extra.g.scale.setScalar(1.2); // 竜の前に立つサルサ
 extra.g.position.set(0, 0, 15.5); extra.g.rotation.y = Math.PI - .25;
 
 function size() {
@@ -41,12 +41,12 @@ function size() {
 function frame(jump = true) {
   const a = W / H, tall = a < 1, t = Math.tan(cam.fov * Math.PI / 360), fit = (w, h) => Math.max(h / 2 / t, w / 2 / t / a), under = $('#panel').offsetHeight / H, d = V(), g = V(); let dist;
   const id = BOSS[pick.boss].id;
-  if (mode === 'hero') { if (view === 'face') { g.set(0, 1.62, 0); dist = fit(.62, .62); d.set(.28, .03, 1); } else if (view === 'back') { g.set(0, .95, 0); dist = fit(1.5, tall ? 2.75 : 2.5); d.set(-.5, .12, -1); } else { g.set(0, .92, 0); dist = fit(1.5, tall ? 2.75 : 2.5); d.set(.42, .06, 1); } }
+  if (mode === 'hero') { if (view === 'face') { g.copy(V(0, 1.5, .12)); dist = fit(.9, 1.0); d.set(.3, -.08, 1); } else if (view === 'back') { g.set(0, .95, 0); dist = fit(1.9, tall ? 2.75 : 2.4); d.set(-.45, .02, -1); } else { g.set(0, .92, 0); dist = fit(1.75, tall ? 2.6 : 2.4); d.set(.4, -.06, 1); } }
   else if (view === 'face') { g.copy(dragon.head.position).add(V(0, .1, 1.2)); dist = fit(id === 'C' ? 8.4 : 7.4, 7.5); d.set(.62, .02, 1); }
-  else if (view === 'vs') { g.set(0, tall ? 6.6 : 9.2, 2); d.set(.12, -.02, 1); dist = Math.max(fit(tall ? 14 : 30, tall ? 19 : 26), 21); }
+  else if (view === 'vs') { g.set(0, tall ? 8 : 9.2, 2); d.set(.12, -.02, 1); dist = Math.max(fit(tall ? 14 : 30, 27), 21); }
   else { g.set(0, id === 'C' ? 9.6 : 9.6, -2.5); dist = fit(tall ? (id === 'C' ? 31 : 25) : 34, 27); d.set(.46, tall ? .1 : -.02, 1); }
-  const vh = 2 * dist * t; g.y -= vh * under * .4 * (view === 'vs' ? (tall ? .9 : 1.15) : mode === 'hero' ? .74 : 1); d.normalize().multiplyScalar(dist);
-  if (jump) { ctl.target.copy(g); cam.position.copy(g).add(d); if (cam.position.y < .35) cam.position.y = .35; }
+  const vh = 2 * dist * t; g.y -= vh * under * .4 * (view === 'vs' ? (tall ? 1 : 1.15) : mode === 'hero' ? .95 : 1); d.normalize().multiplyScalar(dist);
+  if (jump) { ctl.target.copy(g); cam.position.copy(g).add(d); const low = mode === 'hero' ? .12 : .35; if (cam.position.y < low) cam.position.y = low; }
   ctl.minDistance = dist * .35; ctl.maxDistance = dist * 1.7; cam.near = mode === 'hero' ? .05 : .3; cam.updateProjectionMatrix(); ctl.update();
 }
 function show(jump = true) {
@@ -55,7 +55,7 @@ function show(jump = true) {
   else { if (dragon) { drop(dragon); dragon = null; } extra.g.visible = false; if (hero) drop(hero); hero = new Hero(i); scene.add(hero.g); world.theme('H'); }
   $('#letter').textContent = k.id; $('#name').textContent = k.name; $('#line').textContent = k.line; $('#act').textContent = k.act; $('#roar').hidden = mode === 'hero';
   $('#pick').replaceChildren(...list.map((o, n) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-pressed', n === i); const s = document.createElement('b'); s.textContent = o.id; b.append(s, o.name); b.onclick = () => { pick[mode] = n; show(); }; return b; }));
-  const V3 = mode === 'boss' ? [['all', '全身'], ['face', '顔'], ['vs', 'サルサと対峙']] : [['all', '正面'], ['face', '顔'], ['back', '背中']]; if (!V3.some(v => v[0] === view)) view = 'all';
+  const V3 = mode === 'boss' ? [['all', '全身'], ['face', '顔'], ['vs', 'サルサと対峙']] : [['all', '正面'], ['face', '近くで'], ['back', '背中']]; if (!V3.some(v => v[0] === view)) view = 'all';
   $('#views').replaceChildren(...V3.map(([v, n]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.setAttribute('aria-pressed', v === view); b.onclick = () => { view = v; show(); }; return b; }));
   document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === mode));
   if (dragon) dragon.update(time.value, .016); frame(jump);
