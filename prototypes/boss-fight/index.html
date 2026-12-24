@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>黒竜とサルサ</title>
+<meta name="claude:search" content="アクションゲームのラスボス戦の見た目と動きを確かめる3Dページ。滅びた聖堂跡で、黒い巨竜と顔のない剣士サルサが対峙する。通しの映像が流れ、咆哮・剣と棘・飛翔・斬撃・跳躍をボタンで出せて、指で回して見られる。月明かりの暗いダークファンタジー。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@700&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#e9e6df;--dim:#a9aaad}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:#0b0d10;color:var(--ink);font:500 15px/1.6 "Zen Kaku Gothic New","Hiragino Sans",sans-serif;overflow:hidden}
+#c{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
+#ui{position:fixed;inset:auto 0 0 0;padding:48px 16px 16px;background:linear-gradient(transparent,rgba(6,7,9,.82) 60%);pointer-events:none;transition:opacity .5s}
+#in{max-width:1080px;margin:auto;display:grid;gap:8px}
+.row{display:flex;gap:6px;flex-wrap:wrap}
+button{pointer-events:auto;font:inherit;color:var(--ink);background:rgba(12,14,17,.5);border:1px solid rgba(233,230,223,.24);border-radius:2px;min-height:44px;padding:0 13px;cursor:pointer;white-space:nowrap}
+button:hover{border-color:rgba(233,230,223,.7)}button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+button[aria-pressed=true]{border-color:var(--ink);background:rgba(233,230,223,.14)}
+#film{font-weight:700;border-color:rgba(233,230,223,.65)}
+.play #ui{opacity:.28}.play #ui:hover,.play #ui:focus-within{opacity:1}
+body.film #ui{opacity:0}
+@media(max-width:480px){button{padding:0 7px;font-size:14px}.row{gap:5px}}
+#wait{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;background:#0b0d10;z-index:3;transition:opacity .8s;text-align:center;padding:24px}
+#wait.gone{opacity:0;pointer-events:none}
+h1{margin:0;font:700 clamp(32px,9vw,52px)/1.1 "Shippori Mincho","Hiragino Mincho ProN",serif;letter-spacing:.12em}
+#wait p{margin:0;color:var(--dim)}#bar{width:min(260px,70vw);height:2px;background:rgba(233,230,223,.18)}#bar i{display:block;height:100%;width:0;background:var(--ink)}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="黒竜と剣士サルサの3D場面。指やマウスで回せる"></canvas>
+<div id="ui"><div id="in">
+<div class="row" role="group" aria-label="動き"><button type="button" id="film" data-a="film">通しで見る</button><button type="button" data-a="roar">咆哮</button><button type="button" data-a="atk">剣と棘</button><button type="button" data-a="fly">飛翔</button><button type="button" data-a="slash">斬る</button><button type="button" data-a="jump">跳ぶ</button></div>
+<div class="row" id="views" role="group" aria-label="視点"><button type="button" data-v="vs" aria-pressed="true">対峙</button><button type="button" data-v="face" aria-pressed="false">竜の顔</button><button type="button" data-v="all" aria-pressed="false">竜の全身</button><button type="button" data-v="hero" aria-pressed="false">サルサ</button></div>
+</div></div>
+<div id="wait"><h1>黒竜</h1><div id="bar"><i></i></div><p><span id="msg">読み込んでいます</span> <span id="pct">0%</span></p></div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script src="files.js"></script>
+<script type="module">import('./main.js').catch(e => { console.error(e); document.getElementById('msg').textContent = '表示できませんでした。通信を確かめて開き直すか、別のブラウザで試してください。'; document.getElementById('pct').textContent = ''; });</script>
+</body>
+</html>

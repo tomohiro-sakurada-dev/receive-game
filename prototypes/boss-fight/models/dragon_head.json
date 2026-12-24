@@ -1,0 +1,1 @@
+{"bones": null, "meshes": [{"name": "head.001", "count": 11589, "tris": 13000, "pos": 0, "nor": 139068, "uv": 208604, "idx": 254960, "ni": 39000, "bone": "head"}, {"name": "jaw.001", "count": 5857, "tris": 6000, "pos": 410960, "nor": 481244, "uv": 516388, "idx": 539816, "ni": 18000, "bone": "jaw"}]}
